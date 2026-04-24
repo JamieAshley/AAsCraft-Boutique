@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique Sucrée</title>
+    <link rel="stylesheet" href="Boutique.css"> 
+</head>
+<body>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="document.getElementById('productModal').style.display='none'">&times;</span>
+            <div class="modal-body">
+                <img id="modal-img" src="" alt="Produit détaillé">
+                
+                <div class="modal-text-content"> 
+                    <h3 id="modal-title"></h3>
+                    <p id="modal-description"></p>
+                    <div class="modal-price">Prix: <span id="modal-price-value"></span></div>
+                    <button class="cta-modal-btn" onclick="addToCart()">Ajouter au Panier</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal success-modal">
+        <div class="modal-content success-content">
+            <span class="close-btn" onclick="document.getElementById('successModal').style.display='none'">&times;</span>
+            <div class="modal-body success-body">
+                <img src="img/téléchargement (10).jpg" alt="Boîte Cadeau Confettis" >
+                <h3 id="success-title">Demande Envoyée avec Succès !</h3>
+                <p id="success-message">Merci pour votre message. Nous avons bien reçu votre demande et vous recontacterons sous 24h. Préparez-vous à une vie plus douce !</p>
+                <button class="cta-modal-btn" onclick="document.getElementById('successModal').style.display='none'">Super !</button>
+            </div>
+        </div>
+    </div>
+
+    <header class="hero-header">
+        <h1>Boutique Sucrée</h1>
+        <nav>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#about">Notre Histoire</a></li>
+                <li><a href="#categories">Nos Délices</a></li>
+                <li><a href="#services">Offres Spéciales</a></li>
+                <li><a href="#contact-section">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="accueil">
+        <section id="slogan">
+            <p>"Découvrez l'artisanat sucré où le rêve rencontre la saveur !"</p>
+        </section>
+        
+        <section id="why-us">
+            <h2>Pourquoi Choisir Notre Atelier de Douceurs ?</h2>
+            <div class="why-us-grid">
+                <div class="feature-item">
+                    <span class="icon"><img src="img/artisanat.jpg" alt="Icône Qualité Artisanale"></span>
+                    <h3>Qualité Artisanale Inégalée</h3>
+                    <p>Chaque pièce est façonnée à la main avec passion. Nous n'utilisons que des ingrédients nobles, frais et de saison.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon"><img src="img/creativite.jpg" alt="Icône Créativité"></span>
+                    <h3>Créativité & Saveurs Surprises</h3>
+                    <p>Oubliez l'ordinaire ! Nos recettes sont audacieuses, nos saveurs uniques. L'art du sucré réinventé pour vous.</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon"><img src="img/service.jpg" alt="Icône Service Client"></span>
+                    <h3>Service Client Dédié</h3>
+                    <p>De la commande à la dégustation, notre équipe vous accompagne. Votre satisfaction est notre plus belle récompense.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="categories">
+            <h2>Nos Délices Sucrés</h2>
+            <div class="category-grid">
+                
+                <a href="#" class="category-item" 
+                    onclick="showModal('Cupcakes Aériens', 'Petits gâteaux incroyablement moelleux avec un topping aérien au beurre. Disponible en 12 saveurs !', 'img/téléchargement (89).jpeg', '3€ l\'unité'); return false;">
+                    <img src="img/téléchargement (89).jpeg" alt="Cupcakes">
+                    <h3>Cupcakes Aériens</h3>
+                </a>
+
+                <a href="#" class="category-item" 
+                    onclick="showModal('Mini-Gâteaux & Brownies', 'Le réconfort ultime en format individuel. Brownies extra-fondants et mini-cakes fruités. Le classique réinventé.', 'img/téléchargement (91).jpeg', '4€ l\'unité'); return false;">
+                    <img src="img/téléchargement (91).jpeg" alt="Gâteaux et Brownies">
+                    <h3>Mini-Gâteaux & Brownies</h3>
+                </a>
+
+                <a href="#" class="category-item" 
+                    onclick="showModal('Macarons Élégance', 'Coques croustillantes et ganache fondante. Une collection de couleurs pastel et de parfums intenses (Rose, Pistache, Caramel Salé).', 'img/macaroons.jpeg', '2€ l\'unité'); return false;">
+                    <img src="img/macaroons.jpeg" alt="Macarons">
+                    <h3>Macarons Élégance</h3>
+                </a>
+                
+                <a href="#" class="category-item" 
+                    onclick="showModal('Glaces et Sundaes Artisanaux', 'Des glaces préparées à l\'ancienne avec des fruits frais. Textures onctueuses et saveurs naturelles.', 'img/téléchargement (96).jpeg', '5.50€ le pot'); return false;">
+                    <img src="img/téléchargement (96).jpeg" alt="Glaces et Sundaes">
+                    <h3>Glaces & Sundaes</h3>
+                </a>
+
+                <a href="#" class="category-item" 
+                    onclick="showModal('Milkshakes XXL', 'Le délice givré par excellence ! Épais, crémeux, surmonté de chantilly et de toppings gourmands.', 'img/téléchargement (94).jpeg', '6.90€'); return false;">
+                    <img src="img/téléchargement (94).jpeg" alt="Milkshakes">
+                    <h3>Milkshakes XXL</h3>
+                </a>
+                
+                <a href="#" class="category-item" 
+                    onclick="showModal('Bubble Tea Fantaisie', 'Le meilleur du thé, du lait et des perles de tapioca ou de fruits. Une boisson tendance et rafraîchissante.', 'img/téléchargement (99).jpeg', '5.20€'); return false;">
+                    <img src="img/téléchargement (99).jpeg" alt="Bubble Tea">
+                    <h3>Bubble Tea</h3>
+                </a>
+
+            </div>
+        </section>
+        
+        <section id="services">
+            <h2>Nos Offres Gourmandes Irrésistibles</h2>
+            <div class="service-cards-grid">
+                
+                <div class="service-card">
+                    <span class="service-icon"><img src="img/candy.jpg" alt="Icône Candy Bar"></span>
+                    <h3>Candy Bar Mariage & Événement</h3>
+                    <p>Créez la table de dessert de vos rêves : pièces montées, mini-cupcakes thématiques et fontaine de chocolat.</p>
+                    <a href="#contact-section" class="service-cta">Demander un Devis</a>
+                </div>
+                
+                <div class="service-card special">
+                    <span class="service-icon"><img src="img/cadeau.jpg" alt="Icône Cadeau/Box"></span>
+                    <h3>Abonnement "Sweet Box" Mensuel</h3>
+                    <p>Recevez chez vous une sélection exclusive de nos nouveautés et best-sellers chaque mois. L'idéal pour les vrais gourmands !</p>
+                    <a href="#contact-section" class="service-cta">S'Abonner Maintenant</a>
+                </div>
+                
+                <div class="service-card">
+                    <span class="service-icon"><img src="img/gateaupers.jpg" alt="Icône Gâteau Personnalisé"></span>
+                    <h3>Gâteaux Personnalisés Sur-Mesure</h3>
+                    <p>Votre imagination est notre limite ! Du gâteau d'anniversaire 3D au corporate, nous réalisons vos envies sucrées.</p>
+                    <a href="#contact-section" class="service-cta">Parler à un Chef</a>
+                </div>
+
+            </div>
+        </section>
+        
+        <section id="about">
+            <h2>Notre Atelier : Là où la Magie Opère</h2>
+            <div class="story-container">
+                <div class="story-image">
+                    <img src="img/Plato con macarons en la mesa _ Foto gratuita.jpeg" alt="Atelier de pâtisserie">
+                </div>
+                <div class="story-text">
+                    <p class="quote">"Chez Boutique Sucrée, chaque bouchée est un retour en enfance."</p>
+                    <p>Née en 2025 de la passion de nos fondateurs,Madame Jamie Ashley et Monsieur Ny Andrisoa, Boutique Sucrée est un laboratoire de bonheur. Nous avons fait le pari de privilégier le goût authentique en utilisant 90% d'ingrédients locaux et bio. Loin des productions industrielles, nous célébrons l'artisanat : une pincée d'amour, beaucoup de patience, et des couleurs qui chantent. Venez partager notre rêve sucré !</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-section">
+            <h2>Contactez-Nous et Commandez</h2>
+            <div class="contact-flex-container">
+                <div class="contact-info-block">
+                    <h3>Où nous trouver ?</h3>
+                    <p> 123 Rue de la Douceur, 75000 Paris</p>
+                    <p>Ouvert du Mardi au Samedi à 10h00 - 18h30</p>
+                    <div class="contact-details">
+                        <span>034 01 102 98</span>
+                        <span>contact@boutiquesucree.mg</span>
+                    </div>
+                    <div class="social-links-contact">
+                        <a href="#" class="social-btn instagram">Instagram</a> 
+                        <a href="#" class="social-btn facebook">Facebook</a> 
+                    </div>
+                </div>
+                <div class="contact-form-block">
+                    <h3>Écrivez-nous</h3>
+                    <form id = "contactForm"action="#" method="POST" class="sweet-form">
+                        <input type="text" name="name" placeholder="Votre Nom Complet" required>
+                        <input type="email" name="email" placeholder="Votre Email" required>
+                        <textarea name="message" placeholder="Votre Message ou votre demande de personnalisation..." rows="4" required></textarea>
+                        <button type="submit" class="cta-button-form">Envoyer la Demande</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <button id="scrollTopBtn" title="Retour en haut">
+            <img src="img/téléchargement (3).gif" alt="Retour en haut">
+        </button>
+
+    </main>
+
+    <footer id="footer-magnifique">
+        <div class="footer-grid">
+            <div class="footer-col about-us">
+                <h3>Boutique Sucrée</h3>
+                <p>Votre destination pour les douceurs artisanales. Qualité, passion et créativité depuis 2020.</p>
+            </div>
+            <div class="footer-col quick-links">
+                <h3>Liens Rapides</h3>
+                <ul>
+                    <li><a href="#about">Notre Philosophie</a></li>
+                    <li><a href="#categories">Explorer le Menu</a></li>
+                    <li><a href="#services">Offres Spéciales</a></li>
+                </ul>
+            </div>
+            <div class="footer-col contact-details-footer">
+                <h3>Infos Pratiques</h3>
+                <p>123 Rue de la Douceur, Paris</p>
+                <p>034 01 102 98</p>
+                <p>contact@boutiquesucree.mg</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Boutique Sucrée. Tous droits réservés.</p>
+        </div>
+    </footer>
+    
+<script>
+
+    function showModal(title, description, image, price) {
+        document.getElementById('modal-title').innerText = title;
+        document.getElementById('modal-description').innerText = description;
+        document.getElementById('modal-img').src = image;
+        document.getElementById('modal-price-value').innerText = price;
+        document.getElementById('productModal').style.display = 'block';
+    }
+
+    function closeModal() {
+        document.getElementById('productModal').style.display = 'none';
+    }
+    function addToCart() {
+    // Ferme la boîte de dialogue
+    document.getElementById('productModal').style.display = 'none';
+    
+    // Fait défiler en douceur jusqu’à la section contact
+    document.querySelector('#contact-section').scrollIntoView({
+        behavior: 'smooth'
+    });
+    }
+
+
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+            scrollTopBtn.style.display = 'flex';
+        } else {
+            scrollTopBtn.style.display = 'none';
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+
+    window.onclick = function(event) {
+        const productModal = document.getElementById('productModal');
+        const successModal = document.getElementById('successModal');
+        
+        if (event.target == productModal) {
+            closeModal();
+        }
+        if (event.target == successModal) {
+            successModal.style.display = 'none';
+        }
+    }
+
+
+    document.addEventListener('DOMContentLoaded', (event) => {
+        const form = document.getElementById('contactForm');
+        const successModalElement = document.getElementById('successModal');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            successModalElement.style.display = 'block';
+            
+            form.reset(); 
+            
+            window.location.href = '#contact-section'; 
+        });
+    });
+</script>
+
+</body>
+</html>
